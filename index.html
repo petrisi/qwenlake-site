@@ -52,11 +52,12 @@
 <section id="principle" class="narrow">
   <div class="principle">
     <h2>The principle: skills and CLI tools, not a wall of tools</h2>
-    <p>Many agents load dozens of tool definitions into every request, whether the task needs them or not. Each one
+    <p>Many agent harnesses load dozens of tool definitions into every request, whether the task needs them or not. Each one
       eats context and gives the model one more thing to get wrong.</p>
     <p>qwenlake keeps only <strong>six small tools</strong> always present. Everything else is a
-      <strong>skill</strong>: a short guide that loads only when a task calls for it and teaches the agent the
-      <strong>command-line tools</strong> for the job.</p>
+      <strong>skill</strong>: a short guide that loads only when a task calls for it and gives the agent the
+      <strong>know-how</strong> for the job (procedures, design rules, known pitfalls) and the
+      <strong>command-line tools</strong> to do it with.</p>
     <p>Many of qwenlake's own features work the same way. <strong>Image and video generation, speech and audio, web
       search, MCP servers and your QwenCloud account</strong> are each a <code>qwenlake</code> command plus a built-in
       skill that teaches the agent to use it. None of them takes up room in the context until a task needs it, so the
