@@ -54,10 +54,12 @@
     <h2>The principle: skills and CLI tools, not a wall of tools</h2>
     <p>Many agents load dozens of tool definitions into every request, whether the task needs them or not. Each one
       eats context and gives the model one more thing to get wrong.</p>
-    <p>qwenlake keeps <strong>six small tools</strong> always present. Everything else is a <strong>skill</strong>,
-      short written know-how that loads only when a task calls for it, plus the <strong>command-line
-      tools</strong> it already knows how to drive. The context stays lean, the model stays focused, and new abilities
-      are a text file away instead of a code change.</p>
+    <p>qwenlake keeps <strong>six small tools</strong> always present. Everything else is a <strong>skill</strong>: a
+      short guide that loads only when a task calls for it and teaches the agent the <strong>command-line
+      tools</strong> for the job. That includes qwenlake's own commands: image and video generation, speech, web search
+      and MCP servers are all <code>qwenlake</code> commands the agent learns from a built-in skill, only when it needs
+      them. The context stays lean, the model stays focused, and a new ability is a new skill, not a change to qwenlake
+      itself.</p>
   </div>
 </section>
 
@@ -159,8 +161,12 @@
       <p>LXD containers, Linux desktops, Windows registry and updates, linting and core utilities.</p>
     </article>
   </div>
-  <p class="muted">Skills are plain text, so writing your own is easy, and a good one is welcome in the public
-    pack.</p>
+  <p class="muted">Built into qwenlake itself are the skills for its own commands: image and video generation,
+    speech and audio, web search, MCP servers, your QwenCloud account, settings, session memory and writing new
+    skills.</p>
+  <p class="muted">Skills use the open <a href="https://agentskills.io">Agent Skills</a> format (a folder with a
+    <code>SKILL.md</code> and a short header), so they work in other compatible agents too. Writing your own is easy,
+    and good ones are welcome in the public pack.</p>
 </section>
 
 <section id="why" class="narrow">
