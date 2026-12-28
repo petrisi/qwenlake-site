@@ -77,7 +77,6 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; color: var(--accent2); }
 .gallery { display: grid; gap: 40px; }
 @media (min-width: 900px) {
   .gallery { grid-template-columns: 1fr 1fr; }
-  .gallery figure:first-child { grid-column: 1 / -1; max-width: 900px; margin: 0 auto; }
 }
 
 .why { padding-left: 1.2em; }
