@@ -91,7 +91,7 @@ h3 { font-size: 1.1rem; margin: 0 0 8px; color: var(--accent2); }
 .principle h2 { font-size: 1.5rem; }
 .principle p:last-child { margin-bottom: 0; }
 #skills .cards { margin-bottom: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-.lead-left { font-size: 1.1rem; max-width: 820px; }
+.lead-left { font-size: 1.1rem; }
 
 .why { padding-left: 1.2em; }
 .why li { margin-bottom: 12px; }
