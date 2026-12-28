@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>qwenlake: a terminal agent for QwenCloud</title>
+<meta name="description" content="qwenlake is an open-source terminal agent for coding and system maintenance, built for QwenCloud models and the Token Plan. One binary for Linux and Windows.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="top">
+    <span class="brand">qwenlake</span>
+    <span class="links">
+      <a href="#features">Features</a>
+      <a href="#why">Why</a>
+      <a href="#start">Get started</a>
+      <a href="https://github.com/petrisi/qwenlake">GitHub</a>
+    </span>
+  </nav>
+  <div class="pitch">
+    <h1>An AI agent in your terminal,<br>built for QwenCloud.</h1>
+    <p class="lead">qwenlake reads and edits your code, runs commands behind a safeguard, loads skills when a task
+      needs them, and remembers what it learned. One binary for Linux and Windows, open source.</p>
+    <p class="cta">
+      <a class="btn primary" href="https://github.com/petrisi/qwenlake/releases/latest">Download</a>
+      <a class="btn" href="https://github.com/petrisi/qwenlake">Source on GitHub</a>
+    </p>
+  </div>
+  <figure class="shot hero-shot">
+    <img src="img/fix.png" width="2492" height="1652"
+         alt="qwenlake fixing a failing test: its reasoning, the one-line edit, the test run in the side pane and the diff">
+    <figcaption>A failing test, found, fixed and re-run in one turn. The side pane shows the full command output.</figcaption>
+  </figure>
+</header>
+
+<main>
+
+<section id="what" class="narrow">
+  <h2>What it is</h2>
+  <p>qwenlake is a terminal agent for <strong>coding and system maintenance</strong>. You describe the task in plain
+    words; it works through it with a small set of tools (shell, read, edit, write, skills and subagents), shows its
+    reasoning as it goes, and asks before anything risky. You can keep typing while it works: your messages queue up and
+    reach it between steps.</p>
+  <p>It talks to one provider, <strong>QwenCloud</strong>, and is built around its <strong>Token Plan</strong>: text,
+    vision, image and video generation, speech and realtime voice, all on the same key.</p>
+</section>
+
+<section id="features">
+  <h2>What it can do</h2>
+  <div class="cards">
+    <article>
+      <h3>Code and systems</h3>
+      <p>Edits with diffs in a side pane, runs builds and tests, digs through logs. Bash on Linux, PowerShell 7 on
+        Windows.</p>
+    </article>
+    <article>
+      <h3>Skills on demand</h3>
+      <p>A local semantic search picks the right skill and the agent loads it only for that task. The
+        <a href="https://github.com/petrisi/qwenlake-skills">public skill pack</a> covers images, video, data, Android,
+        KiCad, LXD, desktop automation and more.</p>
+    </article>
+    <article>
+      <h3>A safeguard</h3>
+      <p>Every command is checked before it runs. Catastrophic deletes are blocked; risky commands ask you first.</p>
+    </article>
+    <article>
+      <h3>Background jobs and subagents</h3>
+      <p>Long commands run in the background and report back. Subagents work in parallel, each with its own
+        context.</p>
+    </article>
+    <article>
+      <h3>Memory across sessions</h3>
+      <p>Session digests and learnings carry over, so the next session starts from what the last one found out.</p>
+    </article>
+    <article>
+      <h3>Media, vision and voice</h3>
+      <p>Generate images and video, show it a screenshot, dictate, hear spoken replies, or talk to it in realtime
+        voice mode.</p>
+    </article>
+    <article>
+      <h3>MCP servers</h3>
+      <p>Connected only while a task needs them, with your approval per call.</p>
+    </article>
+    <article>
+      <h3>Try it without a key</h3>
+      <p><code>qwenlake --mock</code> runs a scripted model offline, so you can look around first.</p>
+    </article>
+  </div>
+
+  <div class="gallery">
+    <figure class="shot">
+      <img src="img/skill.png" width="2492" height="1574" loading="lazy"
+           alt="The image-processing skill suggested, loaded and followed for an icon task">
+      <figcaption><strong>Skills.</strong> Asked for an app icon, the agent finds the image-processing skill, loads it
+        and follows it.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/guard.png" width="2492" height="1416" loading="lazy"
+           alt="The safeguard asking before a recursive delete outside the project folder">
+      <figcaption><strong>Safeguard.</strong> A recursive delete outside the project folder waits for your
+        answer.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/jobs.png" width="2492" height="1574" loading="lazy"
+           alt="A background job finishing and the agent reporting its result">
+      <figcaption><strong>Background jobs.</strong> A long command runs on its own; the agent reports when it's
+        done.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="why" class="narrow">
+  <h2>Why another agent harness?</h2>
+  <p>Most terminal agents are built for one vendor's models and treat everything else as an afterthought, or try to
+    support every provider and fit none of them well. qwenlake goes the other way:</p>
+  <ul class="why">
+    <li><strong>Made for one provider.</strong> Model choice, limits, concurrency and the status bar (credits left,
+      reset time) follow QwenCloud and the Token Plan, so it works well out of the box.</li>
+    <li><strong>Every modality on one key.</strong> Text, vision, images, video, speech and voice, without wiring up
+      separate services.</li>
+    <li><strong>Small core, skills for the rest.</strong> Six tools in the prompt; know-how lives in skills that load
+      only when needed, which keeps the context lean and the model focused.</li>
+    <li><strong>Windows is first class.</strong> One Rust binary, tested on Linux and Windows alike, with
+      PowerShell 7 as the native shell.</li>
+    <li><strong>It remembers.</strong> Skills, past sessions and learnings share one search, so useful knowledge
+      isn't lost when a session ends.</li>
+  </ul>
+</section>
+
+<section id="start" class="narrow">
+  <h2>Get started</h2>
+  <ol class="steps">
+    <li>Download the release for Linux or Windows from
+      <a href="https://github.com/petrisi/qwenlake/releases/latest">GitHub Releases</a>, check its
+      <code>.sha256</code>, unpack it and put <code>qwenlake</code> on your PATH.</li>
+    <li>Set your QwenCloud Token Plan key:<br>
+      <code>export QWENLAKE_API_KEY=sk-sp-…</code><br>
+      <span class="muted">PowerShell:</span> <code>$env:QWENLAKE_API_KEY = "sk-sp-…"</code></li>
+    <li>Run <code>qwenlake doctor</code> once, then <code>qwenlake</code> in your project folder.</li>
+  </ol>
+  <p class="muted">Optional: <code>qwenlake models install</code> for local semantic search and
+    <code>qwenlake skill sync</code> for the skill pack. Full instructions are in the
+    <a href="https://github.com/petrisi/qwenlake#readme">README</a>.</p>
+</section>
+
+<section id="who" class="narrow">
+  <h2>Who builds it</h2>
+  <p>qwenlake is built by <a href="https://github.com/petrisi">petrisi</a> together with a team of AI coding agents,
+    which write, review and test the code on Linux and Windows. It is one of the "lake" family of agent harnesses.</p>
+  <p><strong>Contributions are welcome.</strong> Bug reports, ideas, skills and pull requests:
+    <a href="https://github.com/petrisi/qwenlake/issues">open an issue</a> or send a PR to
+    <a href="https://github.com/petrisi/qwenlake">qwenlake</a> or
+    <a href="https://github.com/petrisi/qwenlake-skills">qwenlake-skills</a>.</p>
+</section>
+
+<section id="license" class="narrow">
+  <h2>License</h2>
+  <p>Open source under the <a href="https://github.com/petrisi/qwenlake/blob/main/LICENSE">Apache License 2.0</a>.</p>
+  <p class="muted">qwenlake is an independent project. It is not made, endorsed or supported by QwenCloud or Alibaba
+    Cloud; product and model names belong to their owners. Use it with your own account and within your plan's terms
+    (the Token Plan is for interactive use).</p>
+</section>
+
+</main>
+
+<footer>
+  <span>qwenlake</span> ·
+  <a href="https://github.com/petrisi/qwenlake">GitHub</a> ·
+  <a href="https://github.com/petrisi/qwenlake/releases/latest">Releases</a> ·
+  <a href="https://github.com/petrisi/qwenlake-skills">Skills</a>
+</footer>
+
+</body>
+</html>
