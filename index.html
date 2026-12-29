@@ -9,6 +9,17 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://www.simol.in/qwenlake/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="qwenlake">
+<meta property="og:title" content="qwenlake: an AI agent in your terminal, built for QwenCloud">
+<meta property="og:description" content="Open-source terminal agent for code, systems and anything a skill teaches it. Text, vision, images, video and voice on one QwenCloud Token Plan key. Linux and Windows.">
+<meta property="og:url" content="https://www.simol.in/qwenlake/">
+<meta property="og:image" content="https://www.simol.in/qwenlake/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="qwenlake generating an image and showing it inline in the terminal">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -25,8 +36,9 @@
   </nav>
   <div class="pitch">
     <h1>An AI agent in your terminal,<br>built for QwenCloud.</h1>
-    <p class="lead">qwenlake reads and edits your code, runs commands behind a safeguard, loads skills when a task
-      needs them, and remembers what it learned. One binary for Linux and Windows, open source.</p>
+    <p class="lead">For code, systems and anything a skill teaches it. qwenlake reads and edits your code, runs
+      commands behind a safeguard, loads skills when a task needs them, and remembers what it learned. One binary for
+      Linux and Windows, open source.</p>
     <p class="cta">
       <a class="btn primary" href="https://github.com/petrisi/qwenlake/releases/latest">Download</a>
       <a class="btn" href="https://github.com/petrisi/qwenlake">Source on GitHub</a>
@@ -65,6 +77,12 @@
       search, MCP servers and your QwenCloud account</strong> are each a <code>qwenlake</code> command plus a built-in
       skill that teaches the agent to use it. None of them takes up room in the context until a task needs it, so the
       context stays lean and the model stays focused.</p>
+    <p>A skill is more than a tool schema: a schema lists parameters, a skill also carries the procedures and pitfalls
+      that make hard jobs such as CAD or PCB design work. And the agent runs the same <code>qwenlake</code> commands you
+      can run yourself, so everything it does can be inspected and repeated.</p>
+    <p>Working through the shell needs a guard, so every command passes a <strong>rule-based safeguard</strong> before
+      it runs: the command is parsed (pipes, subshells, <code>sudo</code>, <code>bash -c</code>, PowerShell
+      <code>-EncodedCommand</code> and more) and checked against fixed rules, not judged by a model.</p>
   </div>
 </section>
 
@@ -78,12 +96,14 @@
     </article>
     <article>
       <h3>Skills on demand</h3>
-      <p>3D modeling, PCB design, Android development and more. A local semantic search picks the right skill and
-        the agent loads it only for that task. <a href="#skills">See the skill pack</a>.</p>
+      <p>3D modeling, PCB design, Android development and more. The agent searches the skills (keyword search, plus
+        local semantic search if installed), loads the one it needs and unloads it when done.
+        <a href="#skills">See the skill pack</a>.</p>
     </article>
     <article>
       <h3>A safeguard</h3>
-      <p>Every command is checked before it runs. Catastrophic deletes are blocked; risky commands ask you first.</p>
+      <p>Every command is parsed and checked against fixed rules before it runs. Catastrophic deletes are blocked;
+        risky commands ask you first; you can add your own rules.</p>
     </article>
     <article>
       <h3>Background jobs and subagents</h3>
@@ -92,7 +112,8 @@
     </article>
     <article>
       <h3>Memory across sessions</h3>
-      <p>Session digests and learnings carry over, so the next session starts from what the last one found out.</p>
+      <p>Session digests and learnings are plain markdown files on your disk that you can read, edit or sync through
+        a private git repo. The next session starts from what the last one found out.</p>
     </article>
     <article>
       <h3>Media, vision and voice</h3>
@@ -102,7 +123,7 @@
     <article>
       <h3>Images right in the terminal</h3>
       <p>Paste a screenshot straight into the prompt (Alt+V) and the agent sees it. Generated images and pictures it
-        reads are drawn inline, in kitty, WezTerm, foot or iTerm2 graphics.</p>
+        reads are drawn inline in terminals with graphics support, such as kitty, WezTerm or foot.</p>
     </article>
     <article>
       <h3>MCP without the context cost</h3>
@@ -113,22 +134,28 @@
 
   <div class="gallery">
     <figure class="shot wide">
-      <img src="img/diff.webp" width="1732" height="1185" loading="lazy"
-           alt="An edit shown as a red and green diff in the side pane, next to the agent's reasoning and its report">
-      <figcaption><strong>Edits you can follow.</strong> Every change shows up as a diff in the side pane, next to the
-        agent's reasoning and report.</figcaption>
+      <img src="img/diff.webp" width="1796" height="1264" loading="lazy"
+           alt="The agent finds a rounding bug, fixes it and reruns the tests; the edit is shown as a red and green diff in the side pane">
+      <figcaption><strong>Edits you can follow.</strong> A failing test, found and fixed: the change shows up as a diff
+        in the side pane, next to the agent's reasoning and report.</figcaption>
     </figure>
     <figure class="shot">
-      <img src="img/guard.png" width="2492" height="1416" loading="lazy"
+      <img src="img/guard.webp" width="1796" height="1264" loading="lazy"
            alt="The safeguard asking before a recursive delete outside the project folder">
       <figcaption><strong>Safeguard.</strong> A recursive delete outside the project folder waits for your
         answer.</figcaption>
     </figure>
     <figure class="shot">
-      <img src="img/jobs.png" width="2492" height="1574" loading="lazy"
-           alt="A background job finishing and the agent reporting its result">
-      <figcaption><strong>Background jobs.</strong> A long command runs on its own; the agent reports when it's
-        done.</figcaption>
+      <img src="img/jobs.webp" width="1796" height="1264" loading="lazy"
+           alt="cargo test running as a background job while the agent explains the crate, then reporting the results">
+      <figcaption><strong>Background jobs.</strong> <code>cargo test</code> runs on its own while the agent keeps
+        working, and it reports when the job is done.</figcaption>
+    </figure>
+    <figure class="shot wide">
+      <img src="img/media.webp" width="1796" height="1264" loading="lazy"
+           alt="The agent loads the image-generation skill, runs qwenlake gen image, and the generated picture appears inline in the terminal">
+      <figcaption><strong>Every modality on one key.</strong> The agent loads the image-generation skill, runs
+        <code>qwenlake gen image</code>, and the picture appears right in the terminal.</figcaption>
     </figure>
   </div>
 </section>
@@ -185,13 +212,13 @@
       realtime voice, in the same terminal session and on the same subscription.</li>
     <li><strong>Made for QwenCloud.</strong> Model choice, limits, concurrency and the status bar (credits left, reset
       time) follow QwenCloud and the Token Plan, so it works well out of the box.</li>
-    <li><strong>Skills and CLI tools over always-present tools.</strong> Six tools in the prompt; know-how lives in
-      skills, and integrations such as MCP run through the command line, loaded only when a task needs them. The
-      context stays lean and the model focused.</li>
+    <li><strong>Lean by design.</strong> Six tools in the prompt, everything else loaded on demand. Harnesses that
+      serve many providers tend to treat every model as a text chat; qwenlake is opinionated for one stack and uses
+      all of it.</li>
     <li><strong>Windows is first class.</strong> One Rust binary, tested on Linux and Windows alike, with
       PowerShell 7 as the native shell.</li>
-    <li><strong>It remembers.</strong> Skills, past sessions and learnings share one search, so useful knowledge
-      isn't lost when a session ends.</li>
+    <li><strong>It remembers, in files you own.</strong> Skills, past sessions and learnings share one search;
+      the memory itself is local markdown you can inspect and edit.</li>
   </ul>
 </section>
 
@@ -201,7 +228,9 @@
     <li>Download the release for Linux or Windows from
       <a href="https://github.com/petrisi/qwenlake/releases/latest">GitHub Releases</a>, check its
       <code>.sha256</code>, unpack it and put <code>qwenlake</code> on your PATH.</li>
-    <li>Set your QwenCloud Token Plan key:<br>
+    <li>Get a <a href="https://www.qwencloud.com/pricing/token-plan">QwenCloud Token Plan</a> and create its API key
+      (it starts with <code>sk-sp-</code>; see the <a href="https://docs.qwencloud.com/token-plan/quickstart">quick
+      start</a>), then set it:<br>
       <code>export QWENLAKE_API_KEY=sk-sp-…</code><br>
       <span class="muted">PowerShell:</span> <code>$env:QWENLAKE_API_KEY = "sk-sp-…"</code></li>
     <li>Run <code>qwenlake doctor</code> once, then <code>qwenlake</code> in your project folder.</li>
@@ -215,7 +244,8 @@
 <section id="who" class="narrow">
   <h2>Who builds it</h2>
   <p>qwenlake is built by <a href="https://github.com/petrisi">petrisi</a> together with a team of AI coding agents,
-    which write, review and test the code on Linux and Windows. It is one of the "lake" family of agent harnesses.</p>
+    which write, review and test the code on Linux and Windows. Every change goes through automated test suites
+    and code review, and nothing is merged without the owner's approval. It is one of the "lake" family of agent harnesses.</p>
   <p><strong>Contributions are welcome.</strong> Bug reports, ideas, skills and pull requests:
     <a href="https://github.com/petrisi/qwenlake/issues">open an issue</a> or send a PR to
     <a href="https://github.com/petrisi/qwenlake">qwenlake</a> or
